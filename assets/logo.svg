@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">GENOME Intellectual Dojo</title>
+  <desc id="logo-desc">A teal DNA double helix with blue connecting rungs inside a navy hexagon.</desc>
+  <path d="M50 4 L90 27 L90 73 L50 96 L10 73 L10 27 Z" fill="#111E30" stroke="#344E68" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M33 26 H67 M40 38 H60 M40 62 H60 M33 74 H67" fill="none" stroke="#7DA8FF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 20 C32 43 68 57 68 80 M68 20 C68 43 32 57 32 80" fill="none" stroke="#46DFCF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="4" fill="#D6FFFA"/>
+</svg>

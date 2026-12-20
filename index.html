@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GENOME Intellectual Dojo — adaptive intellectual development.">
+  <title>GENOME Intellectual Dojo</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="app-header">
+    <div class="app-brand">
+      <img class="brand-logo" src="assets/logo.svg"
+           alt="" width="150" height="150">
+      <div class="brand-copy">
+        <h1>GENOME Intellectual Dojo</h1>
+        <p class="brand-tagline">Train. Adapt. Evolve.</p>
+        <p>Adaptive intellectual development</p>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <button type="button" id="nav-dashboard" data-view="dashboard" aria-controls="view-dashboard" aria-current="page" disabled>Dashboard</button>
+      <button type="button" id="nav-training" data-view="training" aria-controls="view-training" disabled>Training</button>
+      <button type="button" id="nav-progress" data-view="progress" aria-controls="view-progress" disabled>Progress</button>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <noscript><p>JavaScript is required to use the Intellectual Dojo.</p></noscript>
+    <p id="app-status" role="status">Application controller not yet initialized.</p>
+    <p id="app-error" role="alert"></p>
+    <section id="storage-panel" aria-labelledby="storage-heading">
+      <h2 id="storage-heading">Storage status</h2>
+      <p id="storage-status" role="status">Not initialized</p>
+      <p id="storage-warning" role="alert"></p>
+      <div id="recovery-controls" hidden>
+        <p id="recovery-description">Continuing with persistent storage may replace unreadable saved progress. You may instead train without saving to this browser.</p>
+        <button type="button" id="acknowledge-recovery" aria-describedby="recovery-description" disabled>Allow replacement on next save</button>
+        <button type="button" id="use-session-storage" disabled>Train without persistent saving</button>
+      </div>
+      <button type="button" id="retry-save" hidden disabled>Retry saving progress</button>
+    </section>
+    <section id="view-dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading" tabindex="-1">Dashboard</h2>
+      <dl class="metrics">
+        <div><dt>Estimated overall mastery</dt><dd id="metric-mastery">—</dd></div>
+        <div><dt>Accuracy</dt><dd id="metric-accuracy">—</dd></div>
+        <div><dt>Unique challenges completed</dt><dd id="metric-completed">—</dd></div>
+        <div><dt>Total attempts</dt><dd id="metric-attempts">—</dd></div>
+      </dl>
+      <section aria-labelledby="domains-heading">
+        <h3 id="domains-heading">Domain mastery</h3>
+        <ul id="domain-mastery-list"></ul>
+      </section>
+      <section aria-labelledby="recommendation-heading">
+        <h3 id="recommendation-heading">Recommended training</h3>
+        <p id="recommended-domain">—</p>
+        <button type="button" id="start-recommended" disabled>Start recommended training</button>
+        <button type="button" id="start-training" disabled>Choose a domain</button>
+      </section>
+    </section>
+    <section id="view-training" aria-labelledby="training-heading" hidden>
+      <h2 id="training-heading" tabindex="-1">Training</h2>
+      <form id="training-form">
+        <label for="domain-select">Training domain</label>
+        <select id="domain-select" name="domain" required disabled>
+          <option value="">Choose a domain</option>
+        </select>
+        <button type="submit" id="load-challenge" disabled>Start challenge</button>
+      </form>
+      <p id="training-status" role="status"></p>
+      <article id="challenge-panel" aria-labelledby="challenge-question" hidden>
+        <p>Domain: <span id="challenge-domain">—</span></p>
+        <p>Difficulty: <span id="challenge-difficulty">—</span></p>
+        <h3 id="challenge-question" tabindex="-1">Challenge</h3>
+        <form id="answer-form">
+          <fieldset id="answer-fieldset" disabled>
+            <legend>Choose one answer</legend>
+            <div id="answer-options"></div>
+          </fieldset>
+          <button type="submit" id="submit-answer" disabled>Submit answer</button>
+        </form>
+      </article>
+      <section id="feedback-panel" aria-labelledby="feedback-heading" hidden>
+        <h3 id="feedback-heading" tabindex="-1">Feedback</h3>
+        <p id="feedback-result" role="status"></p>
+        <p id="feedback-correct-answer"></p>
+        <p id="feedback-explanation"></p>
+        <p id="feedback-mastery"></p>
+        <button type="button" id="next-challenge" disabled>Next challenge</button>
+      </section>
+      <button type="button" id="end-training" disabled>Return to dashboard</button>
+    </section>
+    <section id="view-progress" aria-labelledby="progress-heading" hidden>
+      <h2 id="progress-heading" tabindex="-1">Progress</h2>
+      <dl class="metrics">
+        <div><dt>Correct attempts</dt><dd id="progress-correct">—</dd></div>
+        <div><dt>Incorrect attempts</dt><dd id="progress-incorrect">—</dd></div>
+        <div><dt>Accuracy</dt><dd id="progress-accuracy">—</dd></div>
+        <div><dt>Unique challenges completed</dt><dd id="progress-completed">—</dd></div>
+      </dl>
+      <h3>Domain performance</h3>
+      <div id="domain-performance"></div>
+      <h3>Attempt history</h3>
+      <p id="history-empty">No attempts displayed yet.</p>
+      <div id="history-panel" hidden>
+        <table>
+          <caption>Recorded challenge attempts</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Challenge</th><th scope="col">Domain</th><th scope="col">Result</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <section aria-labelledby="reset-heading">
+        <h3 id="reset-heading">Reset progress</h3>
+        <p>Resetting removes saved Intellectual Dojo progress from this browser.</p>
+        <button type="button" id="request-reset" disabled>Reset progress</button>
+        <div id="reset-confirmation" hidden>
+          <p id="reset-description">This action cannot be undone. Confirm only if you want to erase your learner progress.</p>
+          <button type="button" id="confirm-reset" aria-describedby="reset-description" disabled>Confirm reset</button>
+          <button type="button" id="cancel-reset" disabled>Cancel</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer><p>A GENOME initiative · Adaptive learning with Bayesian Knowledge Tracing</p></footer>
+</body>
+</html>

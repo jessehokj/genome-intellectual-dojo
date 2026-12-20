@@ -1,0 +1,213 @@
+/* GENOME Intellectual Dojo | Checkpoint 07.9b | baseline 70d6478 */
+/* 01 — Design tokens */
+:root {
+  color-scheme: dark;
+  --canvas: #0D1117;
+  --surface: #111E30;
+  --raised: #1B2B3D;
+  --teal: #46DFCF;
+  --blue: #7DA8FF;
+  --structure: #344E68;
+  --highlight: #D6FFFA;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --border: #64748B;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --danger-bg: #391F28;
+  --danger-text: #FCA5A5;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s12: 3rem;
+  --radius: .875rem;
+  --control-radius: .625rem;
+  --max-width: 75rem;
+  --gutter: var(--s4);
+}
+/* 02 — Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+body, h1, h2, h3, p, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+button, select, input { font: inherit; }
+fieldset { min-inline-size: 0; }
+/* 03 — Typography */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.25; font-weight: 700; }
+h1 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+h2 { font-size: clamp(1.5rem, 2.5vw, 1.75rem); }
+h3 { font-size: clamp(1.125rem, 2vw, 1.25rem); }
+p + p { margin-block-start: var(--s2); }
+a { color: var(--blue); }
+/* 04 — Application shell */
+body { background: var(--canvas); min-height: 100vh; display: flex; flex-direction: column; }
+.app-header, main, footer { width: 100%; padding-inline: var(--gutter); }
+main, footer { max-width: var(--max-width); margin-inline: auto; }
+main { flex: 1; padding-block: var(--s6) var(--s12); min-width: 0; }
+footer { color: var(--muted); font-size: .875rem; padding-block: var(--s6); border-top: 1px solid var(--structure); }
+/* 05 — Header and branding */
+.app-header {
+  display: flex; flex-direction: column; gap: var(--s4);
+  padding-block: var(--s5); background: var(--surface);
+  border-bottom: 1px solid var(--structure);
+  padding-inline: max(var(--gutter), calc((100% - var(--max-width)) / 2 + var(--gutter)));
+}
+.app-brand { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.brand-logo { width: clamp(3.5rem, 9vw, 5rem); flex: 0 0 auto; }
+.brand-copy { min-width: 0; }
+.brand-copy p { color: var(--muted); font-size: .875rem; margin-block-start: var(--s1); }
+.brand-copy .brand-tagline { color: var(--teal); font-weight: 700; letter-spacing: .035em; }
+/* 06 — Navigation */
+nav { display: flex; flex-wrap: wrap; gap: var(--s2); }
+nav button { flex: 1 1 auto; }
+nav button[aria-current="page"] { border-color: var(--teal); box-shadow: inset 0 -3px var(--teal); }
+nav button[aria-current="page"]:not(:disabled) { color: var(--teal); background: var(--raised); }
+/* 07 — Shared panels */
+main > section, #view-dashboard > section, #view-progress > section,
+#challenge-panel, #feedback-panel {
+  min-width: 0; background: var(--surface); border: 1px solid var(--structure);
+  border-radius: var(--radius); padding: var(--s4);
+}
+main > section + section { margin-block-start: var(--s4); }
+#view-dashboard, #view-training, #view-progress { display: grid; gap: var(--s5); }
+#view-dashboard > section, #view-progress > section { background: var(--canvas); }
+section > h3, article > h3 { margin-block-end: var(--s3); }
+/* 08 — Buttons and interaction states */
+button {
+  min-height: 44px; max-width: 100%; padding: var(--s2) var(--s4);
+  border: 1px solid var(--border); border-radius: var(--control-radius);
+  background: var(--surface); color: var(--text); font-weight: 650;
+  font-size: .9375rem; line-height: 1.4; cursor: pointer;
+  white-space: normal; overflow-wrap: anywhere;
+  transition: background-color .15s, border-color .15s;
+}
+button:hover:not(:disabled) { background: var(--raised); border-color: var(--blue); }
+button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
+#start-recommended, #load-challenge, #submit-answer, #next-challenge, #retry-save {
+  background: var(--teal); color: var(--canvas); border-color: var(--teal);
+}
+:is(#start-recommended, #load-challenge, #submit-answer, #next-challenge, #retry-save):hover:not(:disabled) {
+  background: var(--highlight); border-color: var(--highlight);
+}
+/* 09 — Forms and input controls */
+form { display: grid; gap: var(--s3); min-width: 0; }
+label, legend { font-weight: 600; }
+select {
+  min-height: 44px; width: 100%; min-width: 0; padding: var(--s2) var(--s3);
+  color: var(--text); background: var(--canvas); border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+}
+input[type="radio"], input[type="checkbox"] { accent-color: var(--teal); width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+fieldset { margin: 0; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--control-radius); }
+legend { padding-inline: var(--s2); }
+/* 10 — Application status and storage */
+#app-status, #training-status, #storage-status { color: var(--muted); font-size: .875rem; }
+#app-status { margin-block-end: var(--s3); }
+#app-error, #storage-warning { color: var(--error); }
+#app-error:not(:empty), #storage-warning:not(:empty) {
+  padding: var(--s3); border-inline-start: 3px solid currentColor; background: var(--danger-bg);
+  margin-block-end: var(--s3); border-radius: var(--control-radius);
+}
+#storage-panel { margin-block-end: var(--s5); }
+#storage-heading { font-size: 1.125rem; margin-block-end: var(--s2); }
+#storage-warning { color: var(--warning); }
+#storage-warning:not(:empty) { background: var(--canvas); margin-block-start: var(--s2); }
+#retry-save { margin-block-start: var(--s3); }
+/* 11 — Dashboard and metrics */
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.metrics > div { min-width: 0; background: var(--raised); border: 1px solid var(--structure); border-radius: var(--radius); padding: var(--s4); }
+.metrics dt { color: var(--muted); font-size: .875rem; }
+.metrics dd { color: var(--highlight); font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block-start: var(--s2); }
+#recommended-domain { color: var(--blue); font-weight: 650; margin-block-end: var(--s3); }
+#start-recommended, #start-training { margin-block-start: var(--s2); }
+/* 12 — Domain mastery */
+#domain-mastery-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+#domain-mastery-list > li, #domain-performance > * { padding: var(--s3); background: var(--raised); border: 1px solid var(--structure); border-radius: var(--control-radius); min-width: 0; }
+#domain-performance { display: grid; gap: var(--s2); }
+progress, meter { width: 100%; max-width: 100%; accent-color: var(--teal); }
+/* 13 — Training and answer options */
+#challenge-panel { background: var(--canvas); }
+#challenge-panel > p { color: var(--muted); font-size: .875rem; }
+#challenge-domain, #challenge-difficulty { color: var(--blue); font-weight: 650; }
+#challenge-question { font-size: clamp(1.125rem, 2.2vw, 1.375rem); margin-block: var(--s4); }
+#answer-options { display: grid; gap: var(--s2); }
+#answer-options label { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--control-radius); cursor: pointer; font-weight: 500; }
+#answer-options label:has(input:checked) { border-color: var(--teal); background: var(--raised); }
+#answer-options input:checked { accent-color: var(--teal); }
+#answer-options label:has(input:disabled) { cursor: default; }
+#end-training { justify-self: start; }
+/* 14 — Feedback */
+#feedback-panel { border-inline-start: 3px solid var(--blue); }
+#feedback-result { font-weight: 750; font-size: 1.125rem; }
+#feedback-correct-answer { color: var(--highlight); }
+#feedback-explanation { line-height: 1.7; }
+#feedback-mastery { color: var(--blue); font-variant-numeric: tabular-nums; }
+#next-challenge { margin-block-start: var(--s4); }
+/* 15 — Progress and history */
+#history-empty { color: var(--muted); }
+#history-panel { min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--structure); border-radius: var(--control-radius); }
+table { width: 100%; border-collapse: collapse; text-align: start; font-size: .875rem; }
+#history-panel table { min-width: 32rem; }
+caption { text-align: start; padding: var(--s3); color: var(--muted); }
+th, td { padding: var(--s3); text-align: start; vertical-align: top; border-bottom: 1px solid var(--structure); }
+th { background: var(--raised); color: var(--text); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: var(--canvas); }
+/* 16 — Recovery and destructive actions */
+#recovery-controls, #reset-confirmation { display: flex; flex-wrap: wrap; gap: var(--s3); padding: var(--s4); margin-block-start: var(--s3); background: var(--canvas); border: 1px solid var(--warning); border-radius: var(--radius); }
+#recovery-description, #reset-description { flex-basis: 100%; }
+#acknowledge-recovery { color: var(--warning); border-color: var(--warning); }
+#request-reset, #confirm-reset { background: var(--danger-bg); color: var(--danger-text); border-color: var(--error); }
+:is(#request-reset, #confirm-reset):hover:not(:disabled) { background: #512630; border-color: var(--danger-text); }
+#request-reset { margin-block-start: var(--s3); }
+#reset-confirmation { border-color: var(--error); }
+/* 17 — Responsive layout */
+@media (max-width: 399px) {
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+  .app-brand { align-items: flex-start; }
+  nav button { flex-basis: 100%; }
+}
+@media (max-width: 639px) {
+  #start-recommended, #start-training, #submit-answer, #next-challenge,
+  #recovery-controls button, #reset-confirmation button { width: 100%; }
+}
+@media (min-width: 640px) {
+  :root { --gutter: var(--s6); }
+  main > section { padding: var(--s6); }
+  #training-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  #training-form label { grid-column: 1 / -1; }
+  #submit-answer { justify-self: start; }
+}
+@media (min-width: 960px) {
+  :root { --gutter: var(--s8); }
+  .app-header { flex-direction: row; align-items: center; justify-content: space-between; }
+  nav { flex-shrink: 0; }
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #view-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-dashboard > h2, #view-dashboard > .metrics { grid-column: 1 / -1; }
+}
+/* 18 — Accessibility and motion safeguards */
+[hidden] { display: none !important; }
+button:disabled, select:disabled { background: var(--raised) !important; color: var(--muted) !important; border-color: var(--structure) !important; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.skip-link { position: absolute; top: var(--s2); left: var(--s2); z-index: 10; padding: var(--s3); background: var(--canvas); color: var(--highlight); border-radius: var(--control-radius); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  nav button[aria-current="page"] { border: 2px solid Highlight; }
+  :focus-visible { outline-color: Highlight; }
+}
