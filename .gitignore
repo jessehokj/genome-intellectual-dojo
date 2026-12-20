@@ -1,0 +1,35 @@
+# GENOME Intellectual Dojo
+# Repository exclusion and security configuration
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Testing and coverage
+coverage/
+.nyc_output/
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.tmp
+*.log
+*.swp
+
+# Editor settings
+.vscode/
+.idea/
